@@ -1,8 +1,8 @@
-# Femme Soule Edition 1.0.0
+# Femme Soul Buckshot Edition 1.0.0
 
 ![Femme Soule Edition](cover.png)
 
-**[Скачать мод · Download v1.0.0](https://github.com/SnArkIv/femme-soule-edition/releases/download/v1.0.0/Femme-Soule-Edition-1.0.0.zip)** · [English instructions](#english) · [SHA-256](https://github.com/SnArkIv/femme-soule-edition/releases/download/v1.0.0/SHA256SUMS.txt)
+**[Скачать мод · Download v1.0.0](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.0.0/Femme-Soule-Edition-1.0.0.zip)** · [English instructions](#english) · [SHA-256](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.0.0/SHA256SUMS.txt)
 
 An unofficial single-player mod for Buckshot Roulette on Windows x64. English instructions follow the Russian section.
 
