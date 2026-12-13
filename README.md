@@ -6,6 +6,14 @@
 
 An unofficial single-player mod for Buckshot Roulette on Windows x64. English instructions follow the Russian section.
 
+## Скриншоты · Screenshots
+
+<a href="screenshots/01-round.png"><img src="screenshots/01-round.png" width="49%" alt="Round"></a> <a href="screenshots/02-bow.png"><img src="screenshots/02-bow.png" width="49%" alt="Greeting"></a>
+
+<a href="screenshots/05-toast.png"><img src="screenshots/05-toast.png" width="49%" alt="Toast"></a> <a href="screenshots/06-stare.png"><img src="screenshots/06-stare.png" width="49%" alt="Stare"></a>
+
+<a href="screenshots/07-surprise.png"><img src="screenshots/07-surprise.png" width="49%" alt="Surprise"></a> <a href="screenshots/08-victory.png"><img src="screenshots/08-victory.png" width="49%" alt="Victory"></a>
+
 ## Установка
 
 Фамм Суль занимает место дилера за столом. Мод использует 39 анимаций, 299 японских реплик и 21 музыкальную дорожку. Руки и действия с предметами остаются игровыми. Длинные фразы подобраны по ситуации и интонации, поэтому их смысл может отличаться от текста на экране.
