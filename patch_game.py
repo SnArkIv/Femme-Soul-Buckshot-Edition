@@ -6,6 +6,58 @@ import struct
 import tempfile
 
 mod = Path(__file__).resolve().parent
+
+
+def patch_dialogue(edits, script):
+    lines = json.loads((mod / "dialogue_ru.json").read_text(encoding="utf8"))
+    table = json.dumps(lines, ensure_ascii=False)
+    picker = (mod / "dialogue.gd").read_text(encoding="utf8")
+    edits["GlobalVariables"] += f"\nconst FEMME_TEXT = {table}\n{picker}\n"
+
+    # Patch the speaker's call sites. The telephone shares some translation keys.
+    keys = {
+        "RoundManager": ["WAIVER", "WELCOME", "FINAL SHOW1", "FINAL SHOW2", "FINAL SHOW3", "BETTER NOT"],
+        "ShellLoader": ["SHELL INSERT1", "SHELL INSERT2"],
+        "ShellSpawner": ["DRILL"],
+        "HealthCounter": ["CAREFUL"],
+        "ItemManager": ["MORE INTERESTING", "ITEMS EACH", "MORE ITEMS", "NO SPACE", "UNFORTUNATE"],
+        "DialogueManager": ["INTERESTING"],
+        "DefibCutter": ["ARE YOU READY"],
+        "EndingManager": ["CONGRATULATIONS"],
+    }
+    for name, phrases in keys.items():
+        code = edits[name] if name in edits else script(name)
+        for key in phrases:
+            marker = f'tr("{key}")'
+            if key not in lines or marker not in code:
+                raise ValueError(f"Missing dialogue in {name}: {key}")
+            code = code.replace(marker, f'GlobalVariables.femme_line("{key}")')
+        edits[name] = code
+
+    def replace_once(name, marker, replacement):
+        if edits[name].count(marker) != 1:
+            raise ValueError(f"Unexpected dialogue in {name}: {marker}")
+        edits[name] = edits[name].replace(marker, replacement)
+
+    for index in range(9):
+        replace_once("ShellLoader", f"introductionDialogues[{index}]",
+                     f'GlobalVariables.femme_line("intro_{index}")')
+    replace_once("RoundManager", 'tempstring = "..."',
+                 'tempstring = GlobalVariables.femme_line("after_loss")')
+    replace_once("RoundManager", 'ShowText_Forever("...")',
+                 'ShowText_Forever(GlobalVariables.femme_line("greeting"))')
+    replace_once("HealthCounter", 'ShowText_ForDuration("...", 3)',
+                 'ShowText_ForDuration(GlobalVariables.femme_line("last_chance"), 3)')
+    replace_once("EndingManager", 'femme_line("CONGRATULATIONS") % [playername]',
+                 'femme_line("CONGRATULATIONS") % [str(playername).strip_edges()]')
+    spawner = edits["ShellSpawner"]
+    start = spawner.index("var text_lives")
+    end = spawner.index("var maindur", start)
+    edits["ShellSpawner"] = (spawner[:start] +
+        'var finalstring = GlobalVariables.femme_line("counts") % [temp_live, temp_blank]\n\t'
+        + spawner[end:])
+
+
 def patch(data, marker, addition):
     if data.count(marker) != 1:
         raise ValueError("Incompatible game script: " + marker)
@@ -18,6 +70,11 @@ def build(game, runtime):
     actor = (mod/"actor.gd").read_text(encoding="utf8")
     lines = json.loads((mod/"lines.json").read_text(encoding="utf8"))
     actor = actor.replace("FEMME_VOICE_BANK", json.dumps(lines))
+    captions = json.loads((mod/"captions_ru.json").read_text(encoding="utf8"))
+    if captions.keys() != lines.keys() or not all(captions.values()):
+        raise ValueError("Missing voice captions")
+    actor += "\n" + (mod/"captions.gd").read_text(encoding="utf8").replace(
+        "FEMME_CAPTION_BANK", json.dumps(captions, ensure_ascii=False))
     actor = actor.replace('FEMME_PATH', 'OS.get_executable_path().get_base_dir().path_join("frames/")')
     actor = "\nconst FEMME_COUNTS = " + str(counts) + "\n" + actor
     music = (mod/"music.gd").read_text(encoding="utf8")
@@ -84,6 +141,8 @@ def build(game, runtime):
             play = speaker + ".play()"
             assign = f"{speaker}.stream = GlobalVariables.femme_music({track}, {speaker}.stream)"
             edits[manager] = script(manager).replace(play, assign + "\n\t" + play)
+        patch_dialogue(edits, script)
+        edits["CameraManager"] = patch(script("CameraManager"), "\n\tLerpMovement()", "femme_look(delta)") + "\n" + (mod/"look.gd").read_text(encoding="utf8")
         with tempfile.NamedTemporaryFile(dir=runtime,delete=False) as out:
             tmp = Path(out.name)
             src.seek(0)

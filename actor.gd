@@ -62,6 +62,7 @@ func femme_say(event:String):
 		recent.pop_front()
 	femme_voice.stream = sound
 	femme_voice.play()
+	femme_caption(event, sound.get_length())
 	femme_cooldown = sound.get_length() + 0.3
 	femme_quiet = 0.0
 	femme_pause = femme_rng.randf_range(4.0, 6.0)
@@ -85,6 +86,7 @@ func femme_update_voice(delta:float):
 		femme_next_chat = "challenge" if femme_next_chat == "chat" else "chat"
 
 func _ready():
+	camera.femme_cursor = roundManager.cursor
 	femme_rng.randomize()
 	add_child(femme_voice)
 	femme_voice.volume_db = -2.0
@@ -204,6 +206,7 @@ func femme_frame(index:int) -> bool:
 	return true
 
 func _process(delta):
+	femme_tick_caption(delta)
 	femme_update_voice(delta)
 	if not is_instance_valid(femme_anchor):
 		return

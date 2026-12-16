@@ -5,7 +5,7 @@ if exist "Local\ready.txt" (
  echo Already installed. Run Play.cmd or use Uninstall.cmd first.
  goto done
 )
-echo Femme Soule Edition 1.0.0 - Preparing portable Python...
+echo Femme Soul Buckshot Edition 1.1.0 - Preparing portable Python...
 if not exist "Cache" mkdir "Cache"
 if not exist "Cache\python.zip" (
  curl.exe -fL --retry 3 "https://www.python.org/ftp/python/3.11.9/python-3.11.9-embed-amd64.zip" -o "Cache\python.part" || goto failed

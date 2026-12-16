@@ -1,8 +1,8 @@
-# Femme Soul Buckshot Edition 1.0.0
+# Femme Soul Buckshot Edition 1.1.0
 
 ![Femme Soule Edition](cover.png)
 
-**[Скачать мод · Download v1.0.0](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.0.0/Femme-Soule-Edition-1.0.0.zip)** · [English instructions](#english) · [SHA-256](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.0.0/SHA256SUMS.txt)
+**[Скачать мод · Download v1.1.0](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.1.0/Femme-Soul-Buckshot-Edition-1.1.0.zip)** · [English instructions](#english) · [SHA-256](https://github.com/SnArkIv/Femme-Soul-Buckshot-Edition/releases/download/v1.1.0/SHA256SUMS.txt)
 
 An unofficial single-player mod for Buckshot Roulette on Windows x64. English instructions follow the Russian section.
 
@@ -15,6 +15,12 @@ An unofficial single-player mod for Buckshot Roulette on Windows x64. English in
 <a href="screenshots/07-surprise.png"><img src="screenshots/07-surprise.png" width="49%" alt="Surprise"></a> <a href="screenshots/08-victory.png"><img src="screenshots/08-victory.png" width="49%" alt="Victory"></a>
 
 ## Установка
+
+**Обновление с 1.1.0.** Распакуйте архив в новую папку и запустите Install.cmd. Старую установку можно оставить до проверки новой версии. Сохранения Steam переносить не нужно.
+
+Во время выбора предметов удерживайте правую кнопку мыши и двигайте мышь, чтобы осмотреть стол или поднять взгляд на Фамм. Поворот ограничен 20° в каждую сторону. Когда вы отпустите кнопку, камера плавно вернётся в исходное положение. Для выбора предмета используйте левую кнопку мыши.
+
+В этой сборке 70 новых русских реплик дилера и 87 вариантов субтитров к голосовым реакциям. Текст написан по ситуации и может отличаться от японской озвучки. Язык меню на него не влияет.
 
 Фамм Суль занимает место дилера за столом. Мод использует 39 анимаций, 299 японских реплик и 21 музыкальную дорожку. Руки и действия с предметами остаются игровыми. Длинные фразы подобраны по ситуации и интонации, поэтому их смысл может отличаться от текста на экране.
 
@@ -39,6 +45,10 @@ An unofficial single-player mod for Buckshot Roulette on Windows x64. English in
 Около 150 МБ инструментов в папку Cache. Системный Python и права администратора не нужны. Список адресов и контрольных сумм находится в dependencies.json. Обработка игровых данных выполняется на компьютере игрока. Для публикации используйте исходный ZIP. Папки Local и Cache содержат личную сборку и инструменты.
 
 ## English
+
+**Upgrading from 1.1.0.** Extract the ZIP into a new folder and run Install.cmd. You can keep the previous installation until you have tested the new one. Both versions use the same saves.
+
+Hold the right mouse button and move the mouse during item selection to look up or down and turn up to 20° left or right. Release to smoothly return to the original view. Left-click to select. The mod includes 70 Russian dealer lines and 87 contextual Russian captions for Japanese voice cues regardless of menu language.
 
 Femme Soule replaces the dealer at the table with an animated 2D character. The original hands handle the items. The mod uses 39 animations, 299 Japanese voice clips and 21 music tracks. Lines are matched by tone and context and may differ from on-screen text.
 
