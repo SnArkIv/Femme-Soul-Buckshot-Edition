@@ -107,7 +107,7 @@ def main():
         extract(pak, tools, scratch, stage)
         print("Building the local copy...")
         build(game, stage)
-        (stage / "ready.txt").write_text("FemmeSoule-1.1.0")
+        (stage / "ready.txt").write_text("FemmeSoule-1.1.1")
         stage.rename(LOCAL)
 
 

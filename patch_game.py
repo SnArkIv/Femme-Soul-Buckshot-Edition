@@ -142,6 +142,8 @@ def build(game, runtime):
             assign = f"{speaker}.stream = GlobalVariables.femme_music({track}, {speaker}.stream)"
             edits[manager] = script(manager).replace(play, assign + "\n\t" + play)
         patch_dialogue(edits, script)
+        edits["HealthCounter"] = patch(edits["HealthCounter"], "func _ready():",
+            'ui_playername.get_node("../../health UI_dealer side/text_dealer").text = "Фамм"')
         edits["CameraManager"] = patch(script("CameraManager"), "\n\tLerpMovement()", "femme_look(delta)") + "\n" + (mod/"look.gd").read_text(encoding="utf8")
         with tempfile.NamedTemporaryFile(dir=runtime,delete=False) as out:
             tmp = Path(out.name)
